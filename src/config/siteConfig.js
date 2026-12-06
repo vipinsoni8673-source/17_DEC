@@ -50,11 +50,11 @@ export const siteConfig = {
     portrait: './photos/photo2.jpg', // Riya's portrait in /public/photos
     title: 'A Girl Named Riya',
     paragraphs: [
-      'Some people walk into the world and quietly rearrange the stars around them. Riya is one of those people.',
-      'She is warmth you can feel from across the room, a laugh that makes ordinary days softer, and a heart that is far bigger than she lets on.',
-      '✏️ Replace this paragraph with a few real words about her — what makes her, her.',
+      "Riya is honestly bohot pyaari, thodi crazy, thodi childish aur kabhi kabhi bohot annoying bhi (hehe). ❤️ But that's what makes her so special.",
+      'Uski choti choti baatein, random talks, cute si harkatein, nakhre aur woh pretty si smile... sab kuch bohot special hai mere liye. Kabhi kabhi shayad usse khud bhi nahi pata hota ki woh kitni pyaari hai.',
+      'I love the way she is, bina kisi filter ke, apni saari cuteness aur craziness ke saath. And honestly, mujhe uska yehi version sabse zyada pasand hai. Bas aise hi rehna, meri little si pagal! ❤️🧿',
     ],
-    traits: ['Kind-hearted', 'Radiant', 'Brave', 'Dreamy', 'Thoughtful', 'Magical'],
+    traits: ['Bohot Pyaari', 'Thodi Crazy', 'Cute Nakhre', 'Pretty Smile', 'No Filter', 'Meri Pagal ❤️'],
   },
 
   /* ─────────────── SCREEN 03 · CALENDAR ─────────────── */
