@@ -1,0 +1,17 @@
+.s18 { justify-content: flex-start; gap: 1.2rem; }
+.s18-quote { width: min(620px, 100%); min-height: 70px; padding: 16px 22px; display: grid; place-items: center; text-align: center; }
+.s18-quote p { font-family: var(--font-display); font-style: italic; font-size: clamp(1.1rem, 3vw, 1.38rem); }
+.s18-meadow {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 3vw, 26px);
+  width: 100%; max-width: 680px; padding: 24px 16px 12px; border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(52, 211, 153, 0.14) 75%, rgba(16, 185, 129, 0.22));
+  border: 1px solid var(--glass-border);
+}
+.s18-flower { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 112px; padding: 8px; border-radius: 18px; transition: background 0.3s; }
+.s18-flower.active { background: rgba(255, 143, 199, 0.16); box-shadow: 0 0 24px var(--glow); }
+.s18-head { font-size: 2.3rem; filter: grayscale(0.5) opacity(0.75); transform: scale(0.8); transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s; }
+.s18-flower.bloom .s18-head { font-size: 2.9rem; filter: drop-shadow(0 0 14px var(--glow)); transform: scale(1.12); }
+.s18-stem { position: relative; width: 4px; height: 34px; border-radius: 4px; background: linear-gradient(180deg, #6ee7b7, #059669); margin-top: -2px; }
+.s18-stem i { position: absolute; width: 14px; height: 8px; border-radius: 12px 0 12px 0; background: #34d399; top: 10px; }
+.s18-stem i:first-child { left: 3px; transform: rotate(-20deg); }
+.s18-stem i:last-child { right: 3px; border-radius: 0 12px 0 12px; top: 18px; transform: rotate(20deg); }

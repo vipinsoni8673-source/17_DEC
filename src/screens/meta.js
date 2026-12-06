@@ -1,0 +1,26 @@
+import { siteConfig } from '../config/siteConfig';
+// Titles shown in the menu / bottom bar and the page-transition style used per screen.
+export const screenMeta = [
+  { id: 1, title: 'The Birthday Universe', transition: 'zoom' },
+  { id: 2, title: 'A Girl Named Riya', transition: 'slide' },
+  { id: 3, title: siteConfig.calendar.title, transition: 'rise' },
+  { id: 4, title: '23 Things I Love About You', transition: 'flip' },
+  { id: 5, title: 'A Letter for You', transition: 'blur' },
+  { id: 6, title: 'Little Moments', transition: 'slide' },
+  { id: 8, title: 'A Jar Full of Wishes', transition: 'zoom' },
+  { id: 9, title: 'Our Little Playlist', transition: 'slide' },
+  { id: 10, title: 'How Well Do You Know Yourself?', transition: 'flip' },
+  { id: 11, title: 'Scratch to Reveal', transition: 'blur' },
+  { id: 12, title: 'Your Fortune', transition: 'zoom' },
+  { id: 13, title: 'Three Mystery Gifts', transition: 'rise' },
+  { id: 14, title: 'Catch the Hearts', transition: 'slide' },
+  { id: 15, title: 'The Magic Mirror', transition: 'blur' },
+  { id: 16, title: 'If Wishes Could Fly', transition: 'rise' },
+  { id: 17, title: 'Things I Never Said', transition: 'flip' },
+  { id: 18, title: 'A Garden of Compliments', transition: 'zoom' },
+  { id: 19, title: 'Written in the Stars', transition: 'blur' },
+  { id: 20, title: 'A Thousand Tomorrows', transition: 'slide' },
+  { id: 21, title: 'Make a Wish', transition: 'zoom' },
+  { id: 22, title: 'The Birthday Celebration', transition: 'rise' },
+  { id: 23, title: 'One Last Thing...', transition: 'blur' },
+];

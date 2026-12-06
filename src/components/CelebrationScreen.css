@@ -1,0 +1,9 @@
+.s22 { position: relative; min-height: 100%; justify-content: center; overflow: hidden; cursor: crosshair; }
+.s22-fw { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.s22-hero { position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 20px; }
+.s22-title {
+  font-size: clamp(2.8rem, 11vw, 6.4rem); font-style: italic; line-height: 1.05;
+  filter: drop-shadow(0 0 36px rgba(255, 143, 199, 0.55));
+}
+.s22-sub { font-size: clamp(1.05rem, 3vw, 1.4rem); color: var(--text-dim); max-width: 520px; }
+.s22-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin-top: 0.6rem; }

@@ -1,0 +1,57 @@
+.aurora {
+  position: fixed;
+  inset: -40px;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.aurora-parallax {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+.aurora-ribbon {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.36;
+  mix-blend-mode: screen;
+  animation: auroraWave 18s ease-in-out infinite alternate;
+}
+[data-theme='day'] .aurora-ribbon {
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+}
+.aurora-ribbon.r1 {
+  width: 68vmax;
+  height: 32vmax;
+  top: -8vmax;
+  left: -10vmax;
+  background: radial-gradient(ellipse at center, rgba(255, 110, 199, 0.8), rgba(139, 92, 246, 0.45) 55%, transparent 75%);
+  transform: rotate(-14deg);
+}
+.aurora-ribbon.r2 {
+  width: 62vmax;
+  height: 30vmax;
+  bottom: -10vmax;
+  right: -12vmax;
+  background: radial-gradient(ellipse at center, rgba(167, 139, 250, 0.78), rgba(96, 165, 250, 0.38) 55%, transparent 75%);
+  transform: rotate(16deg);
+  animation-duration: 23s;
+  animation-delay: -6s;
+}
+.aurora-ribbon.r3 {
+  width: 44vmax;
+  height: 24vmax;
+  top: 38%;
+  left: 30%;
+  background: radial-gradient(ellipse at center, rgba(255, 179, 217, 0.55), rgba(196, 167, 255, 0.3) 60%, transparent 75%);
+  animation-duration: 27s;
+  animation-delay: -11s;
+}
+@keyframes auroraWave {
+  0% { transform: translate3d(-2%, -2%, 0) scale(1) rotate(-10deg); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.12) rotate(4deg); }
+  100% { transform: translate3d(-3%, 4%, 0) scale(1.04) rotate(12deg); }
+}

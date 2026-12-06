@@ -1,0 +1,22 @@
+.s20 { position: relative; justify-content: center; gap: 1.3rem; overflow: hidden; }
+.s20-clouds { position: absolute; inset: 0; pointer-events: none; overflow: hidden; opacity: 0.45; }
+.s20-cloud {
+  position: absolute; border-radius: 999px; filter: blur(18px);
+  background: radial-gradient(circle, rgba(255, 214, 240, 0.55), rgba(196, 167, 255, 0.25) 60%, transparent);
+  animation: drift 24s linear infinite alternate;
+}
+.s20-cloud.c1 { width: 280px; height: 90px; top: 14%; left: -40px; }
+.s20-cloud.c2 { width: 340px; height: 110px; bottom: 16%; right: -60px; animation-duration: 30s; animation-direction: alternate-reverse; }
+.s20-cloud.c3 { width: 220px; height: 80px; top: 48%; left: 55%; animation-duration: 20s; }
+@keyframes drift { to { transform: translateX(80px) translateY(-14px); } }
+
+.s20-card { position: relative; z-index: 2; width: min(640px, 100%); padding: clamp(24px, 5vw, 40px); display: grid; gap: 1.2rem; text-align: center; }
+.s20-day { font-family: var(--font-display); font-size: 1.2rem; color: var(--pink-soft); letter-spacing: 0.08em; }
+.s20-day strong { font-size: clamp(2.6rem, 8vw, 4rem); font-style: italic; margin-left: 6px; background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.s20-wish { min-height: 92px; display: grid; place-items: center; }
+.s20-wish p { font-family: var(--font-display); font-style: italic; font-size: clamp(1.2rem, 3.4vw, 1.55rem); line-height: 1.45; }
+.s20-slider-wrap { display: grid; gap: 0.7rem; }
+.s20-range { width: 100%; accent-color: var(--pink); height: 6px; cursor: pointer; }
+.s20-stops { display: flex; justify-content: space-between; gap: 4px; }
+.s20-stops button { font-size: 0.78rem; padding: 4px 8px; border-radius: 999px; color: var(--text-dim); transition: all 0.25s; }
+.s20-stops button.on { background: var(--accent-grad); color: #fff; font-weight: 700; box-shadow: 0 0 14px var(--glow); }
