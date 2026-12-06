@@ -43,16 +43,6 @@
 .s01-orb-photo.p2 { top: 12%; right: 7%; animation-delay: -1.6s; }
 .s01-orb-photo.p3 { bottom: 12%; left: 9%; animation-delay: -3.2s; }
 .s01-orb-photo.p4 { bottom: 11%; right: 9%; animation-delay: -4.8s; }
-@media (max-width: 760px) {
-  .s01-orb-photo { width: 48px; opacity: 0.85; }
-  .s01-orb-photo.p1 { top: 3%; left: 4%; }
-  .s01-orb-photo.p2 { top: 3%; right: 4%; }
-  .s01-orb-photo.p3 { bottom: 14%; left: 4%; }
-  .s01-orb-photo.p4 { bottom: 14%; right: 4%; }
-}
-@media (max-width: 440px) {
-  .s01-orb-photo.p3, .s01-orb-photo.p4 { display: none; }
-}
 
 .s01-content { position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; padding: 12px; }
 .s01-badge { padding: 6px 16px; border-radius: 999px; font-size: clamp(0.66rem, 2vw, 0.78rem); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; color: var(--pink-soft); }
@@ -60,13 +50,43 @@
 .s01-hb { font-family: var(--font-display); font-style: italic; font-size: clamp(1.35rem, 4.5vw, 2.5rem); color: #fff; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55); letter-spacing: 0.04em; }
 [data-theme='day'] .s01-hb { color: var(--purple); text-shadow: none; }
 .s01-name {
-  font-size: clamp(3.8rem, min(20vw, 16dvh), 11rem); line-height: 0.98; font-style: italic; display: flex; justify-content: center;
-  position: relative; padding: 0 0.15em 0.08em; filter: drop-shadow(0 8px 36px rgba(255, 143, 199, 0.65));
+  font-size: clamp(3.8rem, min(20vw, 15dvh), 11rem); line-height: 1.14; font-style: italic; display: flex; justify-content: center;
+  position: relative; padding: 0 0.16em 0.12em; margin: -0.06em 0;
+  filter: drop-shadow(0 8px 36px rgba(255, 143, 199, 0.65));
 }
-.s01-letter { display: inline-block; animation: letterFloat 4s ease-in-out infinite; }
+.s01-letter { display: inline-block; padding-bottom: 0.08em; animation: letterFloat 4s ease-in-out infinite; }
 @keyframes letterFloat { 50% { transform: translateY(-10px); } }
-.s01-spark { position: absolute; right: -0.25em; top: 0; font-size: 0.32em; animation: twinkle 2s infinite; }
-.s01-greet { min-height: 3.1em; display: grid; place-items: center; max-width: 520px; }
-.s01-greet p { font-size: clamp(1.05rem, 3vw, 1.38rem); color: #fdf2ff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55); }
+.s01-spark { position: absolute; right: -0.22em; top: 0.04em; font-size: 0.3em; animation: twinkle 2s infinite; }
+.s01-greet { min-height: 2.6em; display: grid; place-items: center; max-width: 520px; }
+.s01-greet p { font-size: clamp(0.95rem, 2.8vw, 1.38rem); color: #fdf2ff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55); }
 [data-theme='day'] .s01-greet p { color: var(--text); text-shadow: none; }
-.s01-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin-top: 0.4rem; }
+.s01-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 0.3rem; }
+
+/* Portrait mobile: seamlessly blend full-width couple photo into the top starry sky (no hard box!) */
+@media (max-width: 760px) {
+  .s01 {
+    justify-content: flex-end;
+    padding: 12px 14px clamp(98px, 16dvh, 138px);
+  }
+  .s01-cover {
+    inset: 0 0 auto 0;
+    height: 52dvh;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.85) 54%, rgba(0, 0, 0, 0.28) 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.85) 54%, rgba(0, 0, 0, 0.28) 82%, transparent 100%);
+  }
+  .s01-cover img {
+    opacity: 0.76;
+    object-position: center 16%;
+    transform: scale(1.02);
+  }
+  .s01-cover-scrim {
+    background:
+      linear-gradient(180deg, rgba(11, 11, 43, 0.18) 0%, rgba(26, 16, 64, 0.28) 55%, rgba(11, 11, 43, 0.96) 100%),
+      radial-gradient(ellipse at 50% 35%, transparent 45%, rgba(11, 11, 43, 0.58) 100%);
+  }
+  .s01-orb-photo { display: none; }
+  .s01-content { gap: 0.45rem; padding: 6px 4px; }
+  .s01-name { font-size: clamp(3.4rem, 15vw, 5.2rem); }
+  .s01-greet { min-height: 2em; }
+  .s01-actions .btn { padding: 0.7rem 1.3rem; font-size: 0.92rem; min-height: 42px; }
+}
