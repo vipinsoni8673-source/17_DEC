@@ -1,4 +1,11 @@
-.s01 { min-height: 100%; overflow: hidden; max-width: none; }
+.s01 {
+  min-height: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: hidden;
+  padding: clamp(8px, 2vh, 22px) clamp(12px, 3vw, 24px) clamp(56px, 8vh, 88px);
+  justify-content: center;
+}
 .s01-cover { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .s01-cover img {
   width: 100%; height: 100%; object-fit: cover; object-position: center 24%;
@@ -26,47 +33,89 @@
 .s01-universe { position: absolute; inset: 0; pointer-events: none; display: grid; place-items: center; z-index: 1; }
 .s01-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 214, 240, 0.28); animation: spin 44s linear infinite; }
 .s01-ring i { position: absolute; top: -6px; left: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 18px 4px var(--pink); }
-.s01-ring.r1 { width: min(76vw, 560px); aspect-ratio: 1; }
-.s01-ring.r2 { width: min(108vw, 820px); aspect-ratio: 1; animation-duration: 74s; animation-direction: reverse; border-style: dashed; opacity: 0.5; }
+.s01-ring.r1 { width: min(72vw, 520px); aspect-ratio: 1; }
+.s01-ring.r2 { width: min(100vw, 760px); aspect-ratio: 1; animation-duration: 74s; animation-direction: reverse; border-style: dashed; opacity: 0.5; }
 .s01-ring.r2 i { background: var(--lav); box-shadow: 0 0 18px 4px var(--lav); width: 10px; height: 10px; }
-.s01-ring.r3 { width: min(52vw, 370px); aspect-ratio: 1; animation-duration: 28s; }
+.s01-ring.r3 { width: min(48vw, 350px); aspect-ratio: 1; animation-duration: 28s; }
 .s01-ring.r3 i { background: #ffe9a8; width: 8px; height: 8px; }
 
 .s01-orb-photo {
-  position: absolute; width: clamp(64px, 7.5vw, 96px); aspect-ratio: 1; border-radius: 50%; padding: 3px;
+  position: absolute; width: clamp(60px, 7.2vw, 92px); aspect-ratio: 1; border-radius: 50%; padding: 3px;
   background: linear-gradient(135deg, #ffb3d9, #ffe27a, #8b5cf6);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 28px var(--glow);
   animation: bob 6.5s ease-in-out infinite;
 }
 .s01-orb-photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 20%; }
-.s01-orb-photo.p1 { top: 10%; left: 7%; animation-delay: 0s; }
-.s01-orb-photo.p2 { top: 12%; right: 7%; animation-delay: -1.6s; }
-.s01-orb-photo.p3 { bottom: 12%; left: 9%; animation-delay: -3.2s; }
-.s01-orb-photo.p4 { bottom: 11%; right: 9%; animation-delay: -4.8s; }
-@media (max-width: 760px) {
-  .s01-orb-photo { width: 48px; opacity: 0.85; }
-  .s01-orb-photo.p1 { top: 3%; left: 4%; }
-  .s01-orb-photo.p2 { top: 3%; right: 4%; }
-  .s01-orb-photo.p3 { bottom: 14%; left: 4%; }
-  .s01-orb-photo.p4 { bottom: 14%; right: 4%; }
+.s01-orb-photo.p1 { top: 8%; left: 6%; animation-delay: 0s; }
+.s01-orb-photo.p2 { top: 10%; right: 6%; animation-delay: -1.6s; }
+.s01-orb-photo.p3 { bottom: 12%; left: 8%; animation-delay: -3.2s; }
+.s01-orb-photo.p4 { bottom: 10%; right: 8%; animation-delay: -4.8s; }
+
+/* Portrait phone framed couple photo card (hidden on wide desktop where full-bleed cover shows both faces) */
+.s01-mobile-card {
+  display: none;
+  width: min(320px, 86vw);
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  padding: 3px;
+  background: linear-gradient(135deg, #ffb3d9, #ffe27a, #8b5cf6);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 28px var(--glow);
+  overflow: hidden;
+  flex: 0 0 auto;
 }
-@media (max-width: 440px) {
-  .s01-orb-photo.p3, .s01-orb-photo.p4 { display: none; }
+.s01-mobile-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 15px;
 }
 
-.s01-content { position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; padding: 12px; }
-.s01-badge { padding: 6px 16px; border-radius: 999px; font-size: clamp(0.66rem, 2vw, 0.78rem); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; color: var(--pink-soft); }
+.s01-content {
+  position: relative; z-index: 2; text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+  gap: clamp(0.38rem, 1.3dvh, 0.72rem);
+  width: 100%; max-width: 620px; padding: 4px 8px;
+}
+.s01-badge {
+  padding: 5px 15px; border-radius: 999px;
+  font-size: clamp(0.64rem, 1.8vw, 0.76rem); letter-spacing: 0.18em; text-transform: uppercase;
+  font-weight: 700; color: var(--pink-soft);
+}
 [data-theme='day'] .s01-badge { color: var(--purple); }
-.s01-hb { font-family: var(--font-display); font-style: italic; font-size: clamp(1.35rem, 4.5vw, 2.5rem); color: #fff; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55); letter-spacing: 0.04em; }
+.s01-hb {
+  font-family: var(--font-display); font-style: italic;
+  font-size: clamp(1.25rem, min(4.2vw, 3.6dvh), 2.3rem);
+  color: #fff; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55); letter-spacing: 0.04em;
+}
 [data-theme='day'] .s01-hb { color: var(--purple); text-shadow: none; }
 .s01-name {
-  font-size: clamp(3.8rem, min(20vw, 16dvh), 11rem); line-height: 0.98; font-style: italic; display: flex; justify-content: center;
-  position: relative; padding: 0 0.15em 0.08em; filter: drop-shadow(0 8px 36px rgba(255, 143, 199, 0.65));
+  font-size: clamp(3.3rem, min(17vw, 13.5dvh), 9.4rem);
+  line-height: 1.15; font-style: italic; display: flex; justify-content: center;
+  position: relative; padding: 0 0.16em 0.12em; margin: -0.08em 0;
+  filter: drop-shadow(0 8px 34px rgba(255, 143, 199, 0.65));
 }
-.s01-letter { display: inline-block; animation: letterFloat 4s ease-in-out infinite; }
-@keyframes letterFloat { 50% { transform: translateY(-10px); } }
-.s01-spark { position: absolute; right: -0.25em; top: 0; font-size: 0.32em; animation: twinkle 2s infinite; }
-.s01-greet { min-height: 3.1em; display: grid; place-items: center; max-width: 520px; }
-.s01-greet p { font-size: clamp(1.05rem, 3vw, 1.38rem); color: #fdf2ff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55); }
+.s01-letter { display: inline-block; padding-bottom: 0.08em; animation: letterFloat 4s ease-in-out infinite; }
+@keyframes letterFloat { 50% { transform: translateY(-8px); } }
+.s01-spark { position: absolute; right: -0.2em; top: 0.04em; font-size: 0.3em; animation: twinkle 2s infinite; }
+.s01-greet { min-height: 2.3em; display: grid; place-items: center; max-width: 480px; }
+.s01-greet p { font-size: clamp(0.9rem, 2.5vw, 1.25rem); color: #fdf2ff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55); line-height: 1.4; }
 [data-theme='day'] .s01-greet p { color: var(--text); text-shadow: none; }
-.s01-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin-top: 0.4rem; }
+.s01-count { font-size: clamp(0.75rem, 2vw, 0.84rem); padding: 0.3rem 0.85rem; }
+.s01-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; justify-content: center; margin-top: 0.2rem; }
+
+/* Portrait phones & narrow tablets: show full uncropped couple photo card + clean single-screen fit */
+@media (max-width: 760px) {
+  .s01 { padding: 8px 12px 60px; }
+  .s01-cover img { opacity: 0.28; filter: blur(10px) saturate(1.2); transform: scale(1.12); }
+  .s01-mobile-card { display: block; width: min(300px, 84vw); }
+  .s01-orb-photo { display: none; }
+  .s01-actions .btn { padding: 0.68rem 1.25rem; font-size: 0.9rem; min-height: 42px; }
+}
+
+@media (max-height: 680px) and (max-width: 760px) {
+  .s01-mobile-card { width: min(240px, 72vw); }
+  .s01-name { font-size: clamp(2.8rem, 11dvh, 4.4rem); }
+  .s01-greet { min-height: 1.8em; }
+  .s01-content { gap: 0.3rem; }
+}

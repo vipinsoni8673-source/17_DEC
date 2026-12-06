@@ -69,7 +69,12 @@ export default function BirthdayScreen() {
         ))}
       </div>
 
-      <motion.div className="s01-content" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}>
+      <motion.div className="s01-content" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+        {heroCover && (
+          <div className="s01-mobile-card">
+            <img src={heroCover} alt="Riya and Vipin" />
+          </div>
+        )}
         <div className="s01-badge glass">✦ {birthday.day} {monthName} · A Little Universe ✦</div>
         <motion.div className="s01-hb" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }}>
           Happy Birthday
