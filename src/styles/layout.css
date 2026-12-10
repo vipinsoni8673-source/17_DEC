@@ -73,7 +73,7 @@
   background: var(--accent-grad); color: #fff; box-shadow: 0 0 30px var(--glow);
 }
 .modal-title { position: relative; font-size: clamp(1.5rem, 5vw, 2rem); margin-bottom: 0.7rem; }
-.modal-text { position: relative; color: var(--text-dim); font-size: 1.02rem; }
+.modal-text { position: relative; color: var(--text-dim); font-size: 1.02rem; white-space: pre-line; max-height: 55dvh; overflow-y: auto; padding-right: 4px; }
 .welcome .modal-text { color: rgba(253, 242, 255, 0.82); }
 .modal-actions { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 1.5rem; }
 .welcome .btn--ghost { color: #fdf2ff; }

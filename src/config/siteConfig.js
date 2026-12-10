@@ -402,10 +402,10 @@ export const siteConfig = {
     },
   },
 
-  /* ─────────────── SECRET MESSAGE (unlocked after all 23) ─────────────── */
+  /* ─────────────── SECRET MESSAGE (unlocked after all 22) ─────────────── */
   secretMessage: {
-    title: 'The Secret Message 🔐',
-    text: 'You found everything. Of course you did. ✏️ Write the secret thing you want to say only to her here — something that is just for people who stay until the very end.',
+    title: 'Hii My Loveee! ❤️🫂',
+    text: "Peeche aapne jo bhi dekha, woh sab bas mere pyaar ko samjhane aur dikhane ka ek chhota sa hissa tha. But honestly, in reality mujhe khud nahi pata ki main kaise bataun aapko ki HOW MUCH I LOVE YOU! ❤️\n\nI don't even realise kab, kaise aur kitna aap meri life ka itna important part ban gayi. Bas itna pata hai ki ab aapki khushi mein meri khushi hai, aur aapki smile mere liye bohot मायने rakhti hai.\n\nAnd guess what? There's someone else who is equally, or maybe even more, excited for your birthday than you are! Hehe. I just want to see you happy, smiling and enjoying your special day to the fullest.\n\nI LOVE YOU SOOO MUCH, RIYA! ❤️ Happiest Birthday, my Princess! May you always keep smiling, keep shining and get everything your little heart wishes for. ❤️🧿",
   },
 
   /* ─────────────── HIDDEN SURPRISES (5 hidden stars) ─────────────── */
