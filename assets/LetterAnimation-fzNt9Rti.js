@@ -1,0 +1,5 @@
+import{r as c,j as n}from"./motion-yUmiqom4.js";function y({paragraphs:u,speed:r=30,start:l=!0,onDone:m,pause:d=500,className:p="",skippable:x=!0}){const s=c.useMemo(()=>u.join(`
+`),[u]),[o,h]=c.useState(0),a=c.useRef(m);a.current=m;const i=o>=s.length;c.useEffect(()=>{if(!l||i)return;const e=s[o-1];let t=r*(.6+Math.random()*.8);e===`
+`?t=d:e&&".!?".includes(e)?t+=r*6:e&&",;—".includes(e)&&(t+=r*2.5);const N=setTimeout(()=>h(g=>g+1),t);return()=>clearTimeout(N)},[o,l,i,s,r,d]),c.useEffect(()=>{var e;i&&l&&((e=a.current)==null||e.call(a))},[i,l]);const f=s.slice(0,o).split(`
+`),j=s.split(`
+`);return n.jsxs("div",{className:`letter-anim ${p}`,children:[n.jsx("div",{className:"letter-ghost","aria-hidden":"true",children:j.map((e,t)=>n.jsx("p",{children:e},t))}),n.jsx("div",{className:"letter-typed","aria-label":s,children:f.map((e,t)=>n.jsxs("p",{children:[e,t===f.length-1&&!i&&n.jsx("span",{className:"caret"})]},t))}),x&&!i&&l&&n.jsx("button",{className:"skip-btn",onClick:()=>h(s.length),children:"Skip typing »"})]})}export{y as L};
