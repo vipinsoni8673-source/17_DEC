@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Pause, Play, SkipBack, SkipForward, Disc3 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
@@ -14,72 +13,22 @@ const fmt = (sec) => {
 
 export default function Screen09() {
   const { playlist } = siteConfig;
-  const { setBgHold } = useApp();
-  const [track, setTrack] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [times, setTimes] = useState({ cur: 0, dur: 0 });
-  const audioRef = useRef(null);
+  const { musicOn, setMusicOn, bgHold, trackIndex, trackProgress, trackTimes, playTrack, seekTrack } = useApp();
 
-  const current = playlist[track];
-
-  const stopAll = () => {
-    if (audioRef.current) {
-      audioRef.current.pause();
-    }
-    setPlaying(false);
-    setBgHold(false);
-  };
-
-  useEffect(() => () => {
-    if (audioRef.current) audioRef.current.pause();
-    setBgHold(false);
-  }, [setBgHold]);
-
-  const playTrack = (idx) => {
-    const item = playlist[idx];
-    const el = audioRef.current;
-    if (!el || !item?.src) return;
-    setTrack(idx);
-    setBgHold(true);
-    if (el.getAttribute('data-src') !== item.src) {
-      el.src = item.src;
-      el.setAttribute('data-src', item.src);
-      el.currentTime = 0;
-      setProgress(0);
-    }
-    el.play()
-      .then(() => setPlaying(true))
-      .catch(() => {
-        setPlaying(false);
-        setBgHold(false);
-      });
-  };
+  const playing = musicOn && !bgHold;
+  const current = playlist[trackIndex] || playlist[0];
 
   const togglePlay = () => {
-    if (playing) stopAll();
-    else playTrack(track);
+    if (playing) setMusicOn(false);
+    else setMusicOn(true);
   };
 
-  const prevTrack = () => {
-    const nextIdx = (track - 1 + playlist.length) % playlist.length;
-    if (playing) playTrack(nextIdx);
-    else { setTrack(nextIdx); setProgress(0); setTimes({ cur: 0, dur: 0 }); }
-  };
-
-  const nextTrack = () => {
-    const nextIdx = (track + 1) % playlist.length;
-    if (playing) playTrack(nextIdx);
-    else { setTrack(nextIdx); setProgress(0); setTimes({ cur: 0, dur: 0 }); }
-  };
+  const prevTrack = () => playTrack(trackIndex - 1);
+  const nextTrack = () => playTrack(trackIndex + 1);
 
   const seek = (e) => {
-    const el = audioRef.current;
-    if (!el || !el.duration) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-    el.currentTime = ratio * el.duration;
-    setProgress(ratio * 100);
+    seekTrack((e.clientX - rect.left) / rect.width);
   };
 
   return (
@@ -87,21 +36,8 @@ export default function Screen09() {
       <div className="screen-head">
         <div className="eyebrow">Screen 09</div>
         <h2 className="screen-title">Our Little <span className="gradient-text">Playlist</span></h2>
-        <p className="screen-sub">Your {playlist.length} special songs — press play whenever you feel like vibing 🎵</p>
+        <p className="screen-sub">Your {playlist.length} special songs — tap any song to switch right away, and it keeps playing as you explore 🎵</p>
       </div>
-
-      <audio
-        ref={audioRef}
-        preload="metadata"
-        onTimeUpdate={(e) => {
-          const el = e.currentTarget;
-          if (el.duration) {
-            setProgress((el.currentTime / el.duration) * 100);
-            setTimes({ cur: el.currentTime, dur: el.duration });
-          }
-        }}
-        onEnded={() => nextTrack()}
-      />
 
       <div className="s09-layout">
         <div className="s09-player glass">
@@ -126,12 +62,12 @@ export default function Screen09() {
             <p className="s09-note">“{current.note}”</p>
           </div>
 
-          <div className="s09-bar" onClick={seek} role="slider" aria-label="Seek track" aria-valuenow={Math.round(progress)} style={{ cursor: 'pointer' }}>
-            <div style={{ width: `${progress}%` }} />
+          <div className="s09-bar" onClick={seek} role="slider" aria-label="Seek track" aria-valuenow={Math.round(trackProgress)} style={{ cursor: 'pointer' }}>
+            <div style={{ width: `${trackProgress}%` }} />
           </div>
           <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', color: 'var(--text-dim)', marginTop: '-8px' }}>
-            <span>{fmt(times.cur)}</span>
-            <span>{fmt(times.dur)}</span>
+            <span>{fmt(trackTimes.cur)}</span>
+            <span>{fmt(trackTimes.dur)}</span>
           </div>
 
           <div className="s09-controls">
@@ -147,15 +83,15 @@ export default function Screen09() {
           {playlist.map((item, i) => (
             <button
               key={i}
-              className={`s09-row ${i === track ? 'active' : ''}`}
+              className={`s09-row ${i === trackIndex ? 'active' : ''}`}
               onClick={() => playTrack(i)}
             >
-              <span className="s09-idx">{i === track && playing ? '♫' : `0${i + 1}`}</span>
+              <span className="s09-idx">{i === trackIndex && playing ? '♫' : `0${i + 1}`}</span>
               <span className="s09-meta">
                 <strong>{item.title}</strong>
                 <small>{item.artist} · {item.note}</small>
               </span>
-              <span className="s09-tag">MP3</span>
+              <span className="s09-tag">{i === trackIndex && playing ? 'Playing' : 'Play'}</span>
             </button>
           ))}
         </div>
