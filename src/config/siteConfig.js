@@ -155,6 +155,10 @@ export const siteConfig = {
     { title: 'Still In Love', artist: 'Jassa Dhillon', note: 'Every single day, even more than yesterday 💖', src: './music/still-in-love.mp3', mood: 'romantic' },
     { title: 'That Girl', artist: 'Amrinder Gill · Dr Zeus', note: 'The one who stole my whole heart 🌙', src: './music/that-girl.mp3', mood: 'vibe' },
     { title: 'Star Girl', artist: 'Navaan Sandhu ft. Mickey Singh', note: 'Because you truly are my star girl ✨', src: './music/star-girl.mp3', mood: 'starry' },
+    { title: 'Ranjha', artist: 'Nirvair Pannu', note: 'For every quiet moment I think of you 💫', src: './music/ranjha.mp3', mood: 'dreamy' },
+    { title: 'Sadi Sun', artist: 'Harsh Nussi', note: 'Tenu pauna zid dil di ❤️', src: './music/sadi-sun.mp3', mood: 'soulful' },
+    { title: 'Tera Hone Laga Hoon', artist: 'Atif Aslam · Alisha Chinai', note: 'Jab se mila hu tujhse, mera dil tera ho gaya 💖', src: './music/tera-hone-laga-hoon.mp3', mood: 'classic' },
+    { title: 'Together', artist: 'Nirvair Pannu', note: 'Always you and me, together forever ✨', src: './music/together.mp3', mood: 'forever' },
   ],
 
   /* ─────────────── SCREEN 10 · QUIZ ─────────────── */

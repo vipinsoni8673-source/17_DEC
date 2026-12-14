@@ -87,7 +87,7 @@ export default function Screen09() {
       <div className="screen-head">
         <div className="eyebrow">Screen 09</div>
         <h2 className="screen-title">Our Little <span className="gradient-text">Playlist</span></h2>
-        <p className="screen-sub">Your 3 special songs — press play whenever you feel like vibing 🎵</p>
+        <p className="screen-sub">Your {playlist.length} special songs — press play whenever you feel like vibing 🎵</p>
       </div>
 
       <audio
